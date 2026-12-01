@@ -30,8 +30,8 @@ const agent = createReactAgent({ llm, tools });
 
 Create the key in your account at
 [api.sirenic.eu/compte](https://api.sirenic.eu/compte?utm_source=npm&utm_campaign=sirenic-agents). An account
-comes with a free monthly quota of calls; beyond it, calls are paid from prepaid credits (card top-up is not open
-yet). Today's terms are on the
+comes with a free monthly quota of calls; beyond it, calls are paid from prepaid credits, topped up by card in your
+account. Today's terms are on the
 [connectors page](https://api.sirenic.eu/en/connectors?utm_source=npm&utm_campaign=sirenic-agents).
 
 ## With a wallet (x402)

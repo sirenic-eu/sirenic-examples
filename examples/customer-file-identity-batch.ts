@@ -31,8 +31,8 @@
  * debited; a larger call, or any call once the month's free calls are used, is paid from prepaid credits. The script sends
  * 50 lines per call by default (BATCH_LINES), so that a file of up to 7,500 lines can go through the free calls of a month.
  * Create a key at https://api.sirenic.eu/compte?lang=en&utm_source=vitrine&utm_campaign=identite-lot
- * Card top-up of credits is not open yet: until it is, a call outside the free calls is paid per call over x402
- * (examples/pay-and-call.ts).
+ * Prepaid credits are topped up by card in your account; a call outside the free calls can also be paid per call over
+ * x402 (examples/pay-and-call.ts).
  *
  *   SIRENIC_KEY=srn_live_... npx tsx examples/customer-file-identity-batch.ts            # the five built-in lines: one of the free calls of the month ($0.015 once they are used)
  *   SIRENIC_KEY=srn_live_... npx tsx examples/customer-file-identity-batch.ts clients.csv
