@@ -1,0 +1,284 @@
+{
+  "_request": "GET https://api.sirenic.eu/compat/pappers/v2/entreprise?siren=552032534 (header api-key: <your Sirenic key>)",
+  "_answered_by": "/v1/entreprise/{siren}",
+  "_sample_of": "2026-12-13",
+  "_note": "A real response of GET https://api.sirenic.eu/compat/pappers/v2/entreprise?siren=552032534, called once with a test API key on 2026-12-13 at 08:27:50 UTC (HTTP 200, verification number 54a5dfefab5178ba). Trimmed by removal, never rewritten: one item per array, except champs_non_servis and routes_sirenic, kept whole; representants keeps one legal entity and no natural person. The signature covers the bytes that were sent, so this trimmed copy does not verify: call the route to get signed bytes.",
+  "response": {
+    "citation": "Sirenic (INSEE Sirene, INPI RNE, Egapro, RGE, GLEIF, Global LEI Index; 2026-12-01/2026-12-13) https://api.sirenic.eu/?utm_source=citation",
+    "siren": "552032534",
+    "siren_formate": "552 032 534",
+    "denomination": "DANONE",
+    "nom_entreprise": "DANONE",
+    "personne_morale": true,
+    "diffusable": true,
+    "entreprise_cessee": false,
+    "date_creation": "1955-01-01",
+    "code_naf": "70.10Z",
+    "categorie_juridique": "5599",
+    "tranche_effectif": "42",
+    "numero_tva_intracommunautaire": "FR27552032534",
+    "siege": {
+      "siret": "55203253400703",
+      "nic": "00703",
+      "adresse_ligne_1": "59 RUE LA FAYETTE",
+      "code_postal": "75009",
+      "ville": "PARIS",
+      "siege": true,
+      "adresse": "59 RUE LA FAYETTE 75009 PARIS"
+    },
+    "representants": [
+      {
+        "personne_morale": true,
+        "denomination": "ERNST & YOUNG AUDIT",
+        "siren": "344366315",
+        "qualite": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "conventions_collectives": [
+      {
+        "idcc": 9999
+      }
+    ],
+    "champs_non_servis": {
+      "sigle": "absence_non_conclusive",
+      "date_cessation": "absence_non_conclusive",
+      "siege.latitude": "autre_route",
+      "siege.longitude": "autre_route",
+      "siege.code_naf": "autre_route",
+      "siege.date_de_creation": "autre_route",
+      "siege.tranche_effectif": "autre_route",
+      "siege.etablissement_cesse": "autre_route",
+      "siege.date_cessation": "autre_route",
+      "siege.siret_formate": "non_couvert",
+      "siege.domiciliation": "non_couvert",
+      "siege.numero_voie": "non_couvert",
+      "siege.indice_repetition": "non_couvert",
+      "siege.type_voie": "non_couvert",
+      "siege.libelle_voie": "non_couvert",
+      "siege.complement_adresse": "non_couvert",
+      "siege.adresse_ligne_2": "non_couvert",
+      "siege.pays": "non_couvert",
+      "siege.libelle_code_naf": "non_couvert",
+      "siege.etablissement_employeur": "non_couvert",
+      "siege.effectif": "non_couvert",
+      "siege.effectif_min": "non_couvert",
+      "siege.effectif_max": "non_couvert",
+      "siege.annee_effectif": "non_couvert",
+      "representants[].date_de_naissance": "annee_seule",
+      "representants[].date_de_naissance_formate": "annee_seule",
+      "representants[].age": "annee_seule",
+      "representants[].nationalite": "jamais_servi_ligne_6",
+      "representants[].ville_de_naissance": "jamais_servi_ligne_6",
+      "representants[].pays_de_naissance": "jamais_servi_ligne_6",
+      "representants[].adresse_ligne_1": "jamais_servi_ligne_6",
+      "representants[].adresse_ligne_2": "jamais_servi_ligne_6",
+      "representants[].adresse_ligne_3": "jamais_servi_ligne_6",
+      "representants[].code_postal": "jamais_servi_ligne_6",
+      "representants[].ville": "jamais_servi_ligne_6",
+      "representants[].pays": "jamais_servi_ligne_6",
+      "representants[].entreprises": "jamais_servi_ligne_6",
+      "representants[].nb_entreprises_total": "jamais_servi_ligne_6",
+      "representants[].date_prise_de_poste": "non_couvert",
+      "representants[].actuel": "non_couvert",
+      "representants[].forme_juridique": "non_couvert",
+      "conventions_collectives[].nom": "non_couvert",
+      "conventions_collectives[].confirmee": "non_couvert",
+      "beneficiaires_effectifs": "jamais_servi_ligne_6",
+      "sexe": "jamais_servi_ligne_6",
+      "etablissements": "autre_route",
+      "villes": "autre_route",
+      "finances": "autre_route",
+      "chiffre_affaires": "autre_route",
+      "resultat": "autre_route",
+      "annee_finances": "autre_route",
+      "comptes": "autre_route",
+      "depots_actes": "autre_route",
+      "derniers_statuts": "autre_route",
+      "publications_bodacc": "autre_route",
+      "procedures_collectives": "autre_route",
+      "procedure_collective_existe": "autre_route",
+      "procedure_collective_en_cours": "autre_route",
+      "capital": "autre_route",
+      "capital_formate": "autre_route",
+      "devise_capital": "autre_route",
+      "marques": "autre_route",
+      "nom": "non_couvert",
+      "prenom": "non_couvert",
+      "libelle_code_naf": "non_couvert",
+      "domaine_activite": "non_couvert",
+      "objet_social": "non_couvert",
+      "associe_unique": "non_couvert",
+      "forme_juridique": "non_couvert",
+      "entreprise_employeuse": "non_couvert",
+      "effectif": "non_couvert",
+      "effectif_min": "non_couvert",
+      "effectif_max": "non_couvert",
+      "annee_effectif": "non_couvert",
+      "effectifs_finances": "non_couvert",
+      "capital_actuel_si_variable": "non_couvert",
+      "date_creation_formate": "non_couvert",
+      "date_cessation_formate": "non_couvert",
+      "date_cloture_exercice": "non_couvert",
+      "date_cloture_exercice_exceptionnelle": "non_couvert",
+      "prochaine_date_cloture_exercice": "non_couvert",
+      "prochaine_date_cloture_exercice_formate": "non_couvert",
+      "economie_sociale_solidaire": "non_couvert",
+      "duree_personne_morale": "non_couvert",
+      "derniere_mise_a_jour_sirene": "non_couvert",
+      "derniere_mise_a_jour_rcs": "non_couvert",
+      "dernier_traitement": "non_couvert",
+      "statut_rcs": "non_couvert",
+      "greffe": "non_couvert",
+      "numero_rcs": "non_couvert",
+      "date_immatriculation_rcs": "non_couvert",
+      "date_premiere_immatriculation_rcs": "non_couvert",
+      "date_radiation_rcs": "non_couvert",
+      "extrait_immatriculation": "non_couvert",
+      "rnm": "non_couvert"
+    },
+    "routes_sirenic": {
+      "siege.latitude": [
+        "/v1/entreprise/{siren}?geo=true"
+      ],
+      "siege.longitude": [
+        "/v1/entreprise/{siren}?geo=true"
+      ],
+      "siege.code_naf": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "siege.date_de_creation": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "siege.tranche_effectif": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "siege.etablissement_cesse": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "siege.date_cessation": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "etablissements": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "villes": [
+        "/v1/entreprise/{siren}/etablissements"
+      ],
+      "finances": [
+        "/v1/entreprise/{siren}/finances"
+      ],
+      "chiffre_affaires": [
+        "/v1/entreprise/{siren}/finances"
+      ],
+      "resultat": [
+        "/v1/entreprise/{siren}/finances"
+      ],
+      "annee_finances": [
+        "/v1/entreprise/{siren}/finances"
+      ],
+      "comptes": [
+        "/v1/entreprise/{siren}/documents"
+      ],
+      "depots_actes": [
+        "/v1/entreprise/{siren}/documents"
+      ],
+      "derniers_statuts": [
+        "/v1/entreprise/{siren}/documents"
+      ],
+      "publications_bodacc": [
+        "/v1/entreprise/{siren}/alertes"
+      ],
+      "procedures_collectives": [
+        "/v1/entreprise/{siren}/alertes"
+      ],
+      "procedure_collective_existe": [
+        "/v1/entreprise/{siren}/alertes"
+      ],
+      "procedure_collective_en_cours": [
+        "/v1/entreprise/{siren}/alertes"
+      ],
+      "capital": [
+        "/v1/entreprise/{siren}/capital"
+      ],
+      "capital_formate": [
+        "/v1/entreprise/{siren}/capital"
+      ],
+      "devise_capital": [
+        "/v1/entreprise/{siren}/capital"
+      ],
+      "marques": [
+        "/v1/entreprise/{siren}/pi"
+      ]
+    },
+    "activite_principale_nomenclature": "NAFRev2",
+    "activite_principale_naf25": "70.10Y",
+    "activite_principale_naf25_statut": "code",
+    "section_activite_principale": "M",
+    "categorie_entreprise": "GE",
+    "conventions_collectives_notes": [
+      "9999 : code officiel « sans convention collective attribuée » ; l'établissement n'est rattaché à aucune convention collective ; ce n'est pas un numéro de convention à rechercher. / 9999: official code meaning no collective agreement is assigned; the establishment is not covered by any agreement; it is not an agreement number to look up."
+    ],
+    "nombre_etablissements": 19,
+    "nombre_etablissements_ouverts": 3,
+    "source": "INSEE Sirene (stock mensuel du 2026-12-01) ; TVA et conventions collectives via l'API recherche-entreprises ; sous licence Etalab 2.0 ; dirigeants : INPI RNE (conditions propres à la source) via l'API recherche-entreprises ; index Egapro (ministère du Travail) et annuaire RGE (ADEME), Etalab 2.0",
+    "disclaimer": "Données issues de l'open data, fournies en l'état sans garantie. / Open data, provided as is without warranty.",
+    "index_egapro": [
+      {
+        "annee": 2025,
+        "note": 86
+      }
+    ],
+    "certifications_rge": [],
+    "data_freshness": "stock Sirene mensuel (2026-12-01), dirigeants temps réel",
+    "groupe_lei": {
+      "lei": "969500KMUQ2B6CBAF162",
+      "mere_directe": null,
+      "mere_ultime": null,
+      "absence_mere": {
+        "directe": {
+          "motif": "aucune_mere_connue",
+          "motif_source": "NO_KNOWN_PERSON",
+          "motif_2_source": null
+        },
+        "ultime": {
+          "motif": "aucune_mere_connue",
+          "motif_source": "NO_KNOWN_PERSON",
+          "motif_2_source": null
+        }
+      },
+      "declaration": "exception",
+      "filiales_consolidees": {
+        "directement": 27,
+        "en_dernier_ressort": 39
+      },
+      "fonds": {
+        "geres": 0,
+        "compartiments": 0,
+        "nourriciers": 0
+      },
+      "succursales_internationales": 0,
+      "relations_inactives": 0,
+      "publication": null
+    },
+    "provenance": [
+      {
+        "bloc": "identite",
+        "source_code": "insee_sirene",
+        "registre": "Répertoire Sirene des entreprises et de leurs établissements (INSEE)",
+        "mode": "stock",
+        "licence": "etalab-2.0",
+        "version": "2026-12-01",
+        "empreinte_sha256": "b5e5bd0e469c74895a4df8091795dc95c72a2adae9607564011b578a05e97a94",
+        "as_of": "2026-12-01",
+        "precision_as_of": "publication_officielle",
+        "age_jours": 12,
+        "etat": "servi",
+        "couverture": {
+          "etat": "complete",
+          "mesure": "diffusion totale au répertoire Sirene / full public disclosure in the Sirene register"
+        },
+        "confiance": "forte"
+      }
+    ]
+  }
+}
