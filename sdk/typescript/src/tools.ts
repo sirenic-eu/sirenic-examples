@@ -36,7 +36,7 @@ export function sirenicTools(options: SirenicOptions | Sirenic = {}) {
       {
         name: "sirenic_company_profile",
         description:
-          "Full French company profile from the official company registry: legal form, head office, NAF, workforce, officers, VAT number, Egapro index, RGE certifications. Price: $0.005.",
+          "Full French company profile from the official company registry: legal form, head office, NAF, workforce, officers, VAT number, Egapro index, RGE certifications. Price: $0.01.",
         schema: z.object({ siren: SIREN, geo: z.boolean().optional().describe("Include GPS coordinates") }),
       },
     ),
@@ -45,7 +45,7 @@ export function sirenicTools(options: SirenicOptions | Sirenic = {}) {
       {
         name: "sirenic_kyb_file",
         description:
-          "Complete KYB (Know Your Business) due-diligence file in one call: identity, officers, BODACC legal alerts, filed financials, sanctions screening of the company and each officer, completeness score. Price: $0.15.",
+          "Complete KYB (Know Your Business) due-diligence file in one call: identity, officers, BODACC legal alerts, filed financials, sanctions screening of the company and each officer, completeness score. Price: $0.90.",
         schema: z.object({ siren: SIREN }),
       },
     ),

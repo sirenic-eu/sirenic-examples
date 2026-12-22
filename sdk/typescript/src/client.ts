@@ -21,7 +21,7 @@ import { decodePaymentRequiredHeader } from "@x402/core/http";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import type { PaymentRequired, PaymentRequirements } from "@x402/core/types";
 
-export const VERSION = "0.3.0";
+export const VERSION = "0.3.1";
 export const DEFAULT_BASE_URL = "https://api.sirenic.eu";
 export const ENV_API_KEY = "SIRENIC_API_KEY";
 const USER_AGENT = `sirenic-agents-js/${VERSION}`;

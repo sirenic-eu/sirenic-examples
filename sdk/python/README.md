@@ -34,11 +34,11 @@ import os
 from crewai import Agent
 from sirenic_agents import SirenicClient, build_crewai_tools
 
-client = SirenicClient(wallet_key=os.environ["WALLET_KEY"], max_price_usd=0.25)   # x402: pip install "sirenic-agents[pay,crewai]"
+client = SirenicClient(wallet_key=os.environ["WALLET_KEY"], max_price_usd=1.0)   # x402: pip install "sirenic-agents[pay,crewai]"
 agent = Agent(role="KYB analyst", tools=build_crewai_tools(client), ...)
 ```
 
-CrewAI also speaks MCP natively: every Sirenic MCP tool in one line, no SDK (109 tools on 2026-10-05; the
+CrewAI also speaks MCP natively: every Sirenic MCP tool in one line, no SDK (121 tools on 2026-12-22; the
 [connectors page](https://api.sirenic.eu/en/connectors?utm_source=forge&utm_campaign=sirenic-agents) gives today's count):
 
 ```python

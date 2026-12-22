@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.1 (December 2026)
+
+- Descriptions: the prices served since 2 December 2026, company profile $0.01 (was $0.005) and KYB file $0.90
+  (was $0.15). An agent that budgets from the descriptions was told too little; the payment itself always
+  followed the quote and your cap.
+- README: the examples show the default caps (1.0). The former 0.25 is now below the price of the KYB file.
+- Recorded prices of the tests read again on the served OpenAPI document.
+
+## 0.3.0 (2026-11-22, on npm)
 
 - API key rail: `sirenicTools({ apiKey })`, or the `SIRENIC_API_KEY` environment variable when no wallet is
   given; calls are paid with prepaid credits (header `X-Api-Key`), under a per-call cap `maxCredits` (default

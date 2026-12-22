@@ -32,7 +32,7 @@ function devisModifie(nom, modifier) {
 
 test("version", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(VERSION, "0.3.0");
+  assert.equal(VERSION, "0.3.1");
   assert.equal(pkg.version, VERSION);
 });
 
@@ -67,7 +67,7 @@ test("key rail under the default cap: free quote without the key, then the call 
   assert.equal(fetch.vues.length, 2);
   assert.equal(fetch.vues[0].headers["x-api-key"], undefined, "the quote request carries no key");
   assert.equal(fetch.vues[1].headers["x-api-key"], CLE_FACTICE);
-  assert.match(fetch.vues[1].headers["user-agent"], /^sirenic-agents-js\/0\.3\.0$/);
+  assert.match(fetch.vues[1].headers["user-agent"], /^sirenic-agents-js\/0\.3\.1$/);
   assert.ok(fetch.vues.every((v) => v.redirect === "manual"));
 });
 

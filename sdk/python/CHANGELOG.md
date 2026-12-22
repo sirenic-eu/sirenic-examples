@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.1 (December 2026)
+
+- LangChain and CrewAI tool descriptions: the prices served since 2 December 2026, company profile $0.01 (was
+  $0.005) and KYB file $0.90 (was $0.15). An agent that budgets from the descriptions was told too little; the
+  payment itself always followed the quote and your cap.
+- README: the CrewAI example shows the default cap (1.0), the former 0.25 is now below the price of the KYB
+  file; the MCP tool count measured on 2026-12-22 (121).
+- Recorded prices of the tests read again on the served OpenAPI document.
+
+## 0.3.0 (2026-11-22, on PyPI)
 
 - Built on [`sirenic`](https://pypi.org/project/sirenic/) 0.1 (new dependency `sirenic>=0.1,<0.2`): the HTTP
   calls, the x402 payment and the errors now come from the Python client of the API.

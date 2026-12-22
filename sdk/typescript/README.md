@@ -21,7 +21,7 @@ import { sirenicTools } from "sirenic-agents";
 
 const tools = sirenicTools({
   apiKey: process.env.SIRENIC_API_KEY, // prepaid credits, sent in the X-Api-Key header to api.sirenic.eu only
-  maxCredits: 0.25,                    // per-call cap in credits: a pricier call is not made
+  maxCredits: 1.0,                     // per-call cap in credits (the default): a pricier call is not made
 });
 
 // Drop into any LangChain.js agent:
@@ -39,7 +39,7 @@ account. Today's terms are on the
 ```ts
 const tools = sirenicTools({
   walletKey: process.env.WALLET_KEY, // your paying wallet: it never leaves the process
-  maxPriceUsd: 0.25,                 // hard cap: quotes above are NEVER signed
+  maxPriceUsd: 1.0,                  // hard cap (the default): quotes above are NEVER signed
 });
 ```
 

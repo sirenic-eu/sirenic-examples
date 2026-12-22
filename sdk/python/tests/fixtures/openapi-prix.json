@@ -5,7 +5,7 @@
   "auth": "none"
  },
  "status": 200,
- "recorded_at": "2026-10-05T23:13:55Z",
+ "recorded_at": "2026-12-22T20:34:58Z",
  "origin": "recorded from the live service, no key, no payment",
  "removed": [
   "every path except the nine routes called by the curated tools",
@@ -24,12 +24,12 @@
    },
    "/v1/entreprise/{siren}": {
     "get": {
-     "x-price": "$0.005"
+     "x-price": "$0.01"
     }
    },
    "/v1/kyb/{siren}": {
     "get": {
-     "x-price": "$0.15"
+     "x-price": "$0.90"
     }
    },
    "/v1/sanctions/check": {
@@ -44,7 +44,7 @@
    },
    "/v1/surveillance/creer": {
     "get": {
-     "x-price": "$0.05 per target for 30 days, $0.135 per target for 90 days, $0.50 per target for 365 days (billed = that unit price × number of targets, 1-100) — A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing — otherwise your own client rejects the quote without ever calling us."
+     "x-price": "$0.05 (30 days), $0.135 (90 days), $0.50 (365 days) per target, × number of targets (1-100). A full-size request quotes up to $50.00, above the $1.00 single-payment cap that x402 clients apply BY DEFAULT since @x402/core 2.23 (spendControls): raise spendControls.maxAmountPerPayment, or set spendControls: false, before signing; otherwise your own client rejects the quote without ever calling us."
     }
    },
    "/v1/facturation/dossier": {

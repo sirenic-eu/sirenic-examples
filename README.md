@@ -199,13 +199,13 @@ Ready-made paying tools with a per-call cap ([sdk/typescript](sdk/typescript),
 
 ```ts
 import { sirenicTools } from "sirenic-agents";           // LangChain.js
-const tools = sirenicTools({ apiKey: process.env.SIRENIC_API_KEY, maxCredits: 0.25 });   // or { walletKey, maxPriceUsd: 0.25 }
+const tools = sirenicTools({ apiKey: process.env.SIRENIC_API_KEY, maxCredits: 1.0 });   // or { walletKey, maxPriceUsd: 1.0 }
 ```
 
 ```python
 import os
 from sirenic_agents import SirenicClient, build_crewai_tools   # CrewAI / LangChain
-tools = build_crewai_tools(SirenicClient(api_key=os.environ["SIRENIC_API_KEY"], max_credits=0.25))   # or wallet_key=..., max_price_usd=0.25
+tools = build_crewai_tools(SirenicClient(api_key=os.environ["SIRENIC_API_KEY"], max_credits=1.0))   # or wallet_key=..., max_price_usd=1.0
 ```
 
 CrewAI can also use Sirenic's MCP server directly, no SDK:

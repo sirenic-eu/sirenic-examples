@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 import sirenic
 
 __all__ = ["SirenicClient", "build_langchain_tools", "build_crewai_tools", "__version__"]
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 # What a 402 quote means, by rail: the hint returned with it.
 _INDICES = {
@@ -230,13 +230,13 @@ def build_langchain_tools(client: SirenicClient) -> list:
         StructuredTool.from_function(
             func=lambda siren: client.get(f"/v1/entreprise/{siren}"),
             name="sirenic_company_profile",
-            description="Full French company profile from the official company registry (legal form, head office, officers, VAT...). Price: $0.005.",
+            description="Full French company profile from the official company registry (legal form, head office, officers, VAT...). Price: $0.01.",
             args_schema=Siren,
         ),
         StructuredTool.from_function(
             func=lambda siren: client.get(f"/v1/kyb/{siren}"),
             name="sirenic_kyb_file",
-            description="Complete KYB (Know Your Business) due-diligence file: identity, officers, legal alerts, financials, sanctions screening (6 lists). Price: $0.15.",
+            description="Complete KYB (Know Your Business) due-diligence file: identity, officers, legal alerts, financials, sanctions screening (6 lists). Price: $0.90.",
             args_schema=Siren,
         ),
         StructuredTool.from_function(
@@ -288,7 +288,7 @@ def build_crewai_tools(client: SirenicClient) -> list:
     """CrewAI tools (crewai >= 1.15). ``pip install sirenic-agents[crewai]``.
 
     Tip: CrewAI also speaks MCP natively: ``Agent(..., mcps=["https://api.sirenic.eu/mcp"])``
-    exposes every Sirenic MCP tool in one line (109 on 2026-10-05); these
+    exposes every Sirenic MCP tool in one line (121 on 2026-12-22); these
     curated tools add the API key or the automatic x402 payment with a price cap.
     """
     from typing import Type
@@ -315,7 +315,7 @@ def build_crewai_tools(client: SirenicClient) -> list:
 
     class OutilKyb(BaseTool):
         name: str = "Sirenic KYB file"
-        description: str = "Complete KYB file: identity, officers, legal alerts, financials, sanctions screening. Price: $0.15."
+        description: str = "Complete KYB file: identity, officers, legal alerts, financials, sanctions screening. Price: $0.90."
         args_schema: Type[BaseModel] = Siren
 
         def _run(self, siren: str) -> str:

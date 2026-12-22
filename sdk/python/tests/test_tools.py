@@ -48,7 +48,7 @@ def _outil(tools, nom):
 
 
 def test_version():
-    assert sirenic_agents.__version__ == metadata.version("sirenic-agents") == "0.3.0"
+    assert sirenic_agents.__version__ == metadata.version("sirenic-agents") == "0.3.1"
 
 
 def test_langchain_quote_only_rail(servir):
@@ -230,7 +230,7 @@ def test_errors_are_returned_as_json(servir):
 
 
 def test_tool_prices_match_the_served_openapi():
-    """Each "Price:" of a tool equals the x-price served by the OpenAPI (recorded 2026-10-05)."""
+    """Each "Price:" of a tool equals the x-price served by the OpenAPI (recorded 2026-12-22)."""
     pytest.importorskip("langchain_core")
     servis = charger("openapi-prix")["body"]["paths"]
     tools = build_langchain_tools(SirenicClient())
