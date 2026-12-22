@@ -1,6 +1,6 @@
 {
   "_endpoint": "/v1/kyb/batch",
-  "_price": "$0.105",
+  "_price": "$0.63",
   "_request": "GET https://api.sirenic.eu/v1/kyb/batch?sirens=552032534%2C542065479",
   "_sample_of": "2026-09-25",
   "_note": "Same sample as the API serves at https://api.sirenic.eu/exemples/kyb-batch.json, in its OpenAPI spec and in its x402 quote. Captured from a real response or from the source's own records, truncated to one item per array (never rewritten); natural persons and bearer tokens appear only as placeholders. A dated snapshot, not live data.",

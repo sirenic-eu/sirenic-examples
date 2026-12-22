@@ -1,7 +1,7 @@
 /**
  * Complete and clean a French customer file in one call: SIREN, head-office SIRET, VAT number with its VIES status,
- * active or ceased, duplicates flagged. One route, `GET /v1/identite/lot`, $0.003 per line, 2 to 300 lines per call; a call
- * of up to 50 lines is one of the free monthly calls of a verified account's API key.
+ * active or ceased, duplicates flagged. One route, `GET /v1/identite/lot`, $0.03 per line, 2 to 300 lines per call; the
+ * API key of a verified account has 100 free lines a month, and a call over what is left of them is paid in full.
  *
  * Two questions, one answer:
  *   - before your first French e-invoice: "Here is my customer export: complete and correct SIREN, SIRET and VAT."
@@ -17,7 +17,7 @@
  * same rows, plus what the route says of each, written to <input>.enrichi.csv (or customer-file-example.enrichi.csv for the
  * built-in lines). A duplicate points to the spreadsheet row of the first line of the same company, across batches.
  *
- * If a batch fails (402: no free call left this month and no credits; 503: a register or VIES is down; never billed; or no
+ * If a batch fails (402: not enough free lines left this month and no credits; 503: a register or VIES is down; never billed; or no
  * answer at all), the script stops there and still writes the CSV: the rows of the batches already done, the others marked
  * "not sent". Every row not sent is also written to <input>.not-sent.csv, to run again alone, without paying twice for the
  * rows already done.
@@ -27,29 +27,29 @@
  * again later, outside French business hours if you can. A refused or unavailable batch is never billed.
  * Sirenic is not an accredited e-invoicing platform: this prepares your file, it sends no invoice.
  *
- * Run with the API key of a verified account. A call of up to 50 lines is one of its 150 free calls a month, nothing
- * debited; a larger call, or any call once the month's free calls are used, is paid from prepaid credits. The script sends
- * 50 lines per call by default (BATCH_LINES), so that a file of up to 7,500 lines can go through the free calls of a month.
+ * Run with the API key of a verified account. Its first 100 lines of the month are free; a call that asks for more lines
+ * than what is left is paid in full from prepaid credits. The script sends 50 lines per call by default (BATCH_LINES), so
+ * that a file of up to 100 lines can go through the free lines of a month in two calls (set MAX_USD=3, see below).
  * Create a key at https://api.sirenic.eu/compte?lang=en&utm_source=vitrine&utm_campaign=identite-lot
- * Prepaid credits are topped up by card in your account; a call outside the free calls can also be paid per call over
+ * Prepaid credits are topped up by card in your account; a call outside the free lines can also be paid per call over
  * x402 (examples/pay-and-call.ts).
  *
- *   SIRENIC_KEY=srn_live_... npx tsx examples/customer-file-identity-batch.ts            # the five built-in lines: one of the free calls of the month ($0.015 once they are used)
+ *   SIRENIC_KEY=srn_live_... npx tsx examples/customer-file-identity-batch.ts            # the five built-in lines: free while the month's free lines last ($0.15 once they are used)
  *   SIRENIC_KEY=srn_live_... npx tsx examples/customer-file-identity-batch.ts clients.csv
  *
- * Env: SIRENIC_URL (default https://api.sirenic.eu), MAX_USD (default 0.90: a file that would cost more, counted at $0.003
- * per line as if no call were free, is refused before any call; a number with a dot, anything else is refused before any
- * call too), BATCH_LINES (lines per call, 2 to 300, default 50: the largest call in the free monthly quota; anything else
- * is refused before any call).
+ * Env: SIRENIC_URL (default https://api.sirenic.eu), MAX_USD (default 0.90, i.e. 30 lines: a file that would cost more, counted at
+ * $0.03 per line as if no line were free, is refused before any call; a number with a dot, anything else is refused before
+ * any call too), BATCH_LINES (lines per call, 2 to 300, default 50; anything else is refused before any call).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
 const API = (process.env.SIRENIC_URL ?? "https://api.sirenic.eu").replace(/\/+$/, "");
 const KEY = process.env.SIRENIC_KEY ?? "";
-const PRICE_THOUSANDTHS = 3; // $0.003 per line, duplicates included (the route's price list: /en/offres)
+const PRICE_THOUSANDTHS = 30; // $0.03 per line, duplicates included (the route's price list: /en/offres)
 const MIN_LINES = 2;
 const MAX_LINES = 300;
-const FREE_QUOTA_LINES = 50; // a call of up to 50 lines is one of a verified account's free monthly calls
+const DEFAULT_BATCH_LINES = 50;
+const FREE_LINES_PER_MONTH = 100; // a verified account's free lines a month; a call over what is left is paid in full
 const MAX_REQUEST_LINE = 10_900; // the route refuses a request line over 11,000 bytes (400 requete_trop_large)
 
 const COLUMNS = ["ref", "siren", "siret", "tva", "nom", "code_postal"] as const;
@@ -62,10 +62,10 @@ function maxUsd(): number {
   return Number(raw);
 }
 
-/** BATCH_LINES, the lines sent per call: 50 by default (each call is then free while the month's free calls last), up to 300.
+/** BATCH_LINES, the lines sent per call: 50 by default (a call is free only when what is left of the month's free lines covers it), up to 300.
  *  Anything else refuses the run before any call. */
 function batchLines(): number {
-  const raw = (process.env.BATCH_LINES ?? String(FREE_QUOTA_LINES)).trim();
+  const raw = (process.env.BATCH_LINES ?? String(DEFAULT_BATCH_LINES)).trim();
   const n = /^\d+$/.test(raw) ? Number(raw) : Number.NaN;
   if (!(n >= MIN_LINES && n <= MAX_LINES)) throw new Error(`BATCH_LINES must be a whole number from ${MIN_LINES} to ${MAX_LINES} (got "${raw}"): nothing sent`);
   return n;
@@ -210,7 +210,7 @@ async function call(batch: Sent[]): Promise<{ status: number; text: string; json
 async function main(): Promise<void> {
   const cap = maxUsd();
   const perCall = batchLines();
-  if (!KEY) throw new Error("set SIRENIC_KEY (the API key of a verified account: a call of up to 50 lines is one of its free monthly calls): https://api.sirenic.eu/compte?lang=en&utm_source=vitrine&utm_campaign=identite-lot");
+  if (!KEY) throw new Error(`set SIRENIC_KEY (the API key of a verified account: ${FREE_LINES_PER_MONTH} free lines a month): https://api.sirenic.eu/compte?lang=en&utm_source=vitrine&utm_campaign=identite-lot`);
   const input = process.argv[2];
   const text = input ? readFileSync(input, "utf8") : EXAMPLE;
   const separator = separatorOf(text);
@@ -236,7 +236,7 @@ async function main(): Promise<void> {
   }
   const plan = batches(sent, perCall);
   const calls = `${plan.length} call${plan.length > 1 ? "s" : ""}`;
-  const free = plan.every((b) => b.length <= FREE_QUOTA_LINES) ? ", nothing for the calls that are free calls of a verified account this month" : "";
+  const free = `, nothing for a call that what is left of the ${FREE_LINES_PER_MONTH} free lines a month of a verified account covers`;
   console.log(`${sent.length} lines in ${calls} of up to ${perCall} lines: $${(costThousandths / 1000).toFixed(3)} at most${free}`);
 
   const results = new Map<number, Line>(); // file row -> the route's line
@@ -263,7 +263,7 @@ async function main(): Promise<void> {
       res = await call(lines);
     }
     if (res.status !== 200) {
-      // 400 (lot_invalide, lignes_invalides, requete_trop_large), 402 (no free call nor credits left), 503 (a register or VIES is down: run
+      // 400 (lot_invalide, lignes_invalides, requete_trop_large), 402 (not enough free lines left, no credits), 503 (a register or VIES is down: run
       // these rows again later). Never billed. The batches already done are kept and written below.
       const error = typeof res.json?.error === "string" ? ` ${res.json.error}` : "";
       // No answer at all: the batch may have been served and billed before the connection broke; the account says.

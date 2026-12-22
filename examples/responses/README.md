@@ -20,25 +20,25 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 
 | Endpoint | Price | Sample |
 |---|---|---|
-| `GET /v1/recherche` | $0.001 | [`recherche.json`](recherche.json) |
+| `GET /v1/recherche` | $0.002 | [`recherche.json`](recherche.json) |
 | `GET /v1/association/{rna}` | $0.005 | [`association-rna.json`](association-rna.json) |
 | `GET /v1/associations/recherche` | $0.002 | [`associations-recherche.json`](associations-recherche.json) |
 | `GET /v1/association/{rna}/annonces` | $0.01 | [`association-rna-annonces.json`](association-rna-annonces.json) |
 | `GET /v1/bodacc/recherche` | $0.03 | [`bodacc-recherche.json`](bodacc-recherche.json) |
-| `GET /v1/entreprise/:siren/dossier` | $0.005 + blocks | [`entreprise-siren-dossier.json`](entreprise-siren-dossier.json) |
-| `GET /v1/entreprise/:siren` | $0.005 | [`entreprise-siren.json`](entreprise-siren.json) |
+| `GET /v1/entreprise/:siren/dossier` | $0.01 + blocks | [`entreprise-siren-dossier.json`](entreprise-siren-dossier.json) |
+| `GET /v1/entreprise/:siren` | $0.01 | [`entreprise-siren.json`](entreprise-siren.json) |
 | `GET /v1/entreprise/:siren/etablissements` | $0.003 | [`entreprise-siren-etablissements.json`](entreprise-siren-etablissements.json) |
 | `GET /v1/entreprise/:siren/alertes` | $0.01 | [`entreprise-siren-alertes.json`](entreprise-siren-alertes.json) |
 | `GET /v1/entreprise/:siren/capital` | $0.35 | [`entreprise-siren-capital.json`](entreprise-siren-capital.json) |
 | `GET /v1/entreprise/:siren/changements` | $0.01 | [`entreprise-siren-changements.json`](entreprise-siren-changements.json) |
 | `GET /v1/entreprise/:siren/pi` | $0.03 | [`entreprise-siren-pi.json`](entreprise-siren-pi.json) |
-| `GET /v1/entreprise/:siren/finances` | $0.01 | [`entreprise-siren-finances.json`](entreprise-siren-finances.json) |
+| `GET /v1/entreprise/:siren/finances` | $0.03 | [`entreprise-siren-finances.json`](entreprise-siren-finances.json) |
 | `GET /v1/entreprise/:siren/marches-publics-ue` | $0.02 | [`entreprise-siren-marches-publics-ue.json`](entreprise-siren-marches-publics-ue.json) |
 | `GET /v1/entreprise/:siren/marches-publics` | $0.01 | [`entreprise-siren-marches-publics.json`](entreprise-siren-marches-publics.json) |
 | `GET /v1/entreprise/:siren/sante` | $0.15 | [`entreprise-siren-sante.json`](entreprise-siren-sante.json) |
-| `GET /v1/kyb/batch` | $0.105 | [`kyb-batch.json`](kyb-batch.json) |
+| `GET /v1/kyb/batch` | $0.63 | [`kyb-batch.json`](kyb-batch.json) |
 | `GET /v1/comparer` | $0.12 | [`comparer.json`](comparer.json) |
-| `GET /v1/kyb/:siren` | $0.15 | [`kyb-siren.json`](kyb-siren.json) |
+| `GET /v1/kyb/:siren` | $0.90 | [`kyb-siren.json`](kyb-siren.json) |
 | `GET /v1/sanctions/check` | $0.02 | [`sanctions-check.json`](sanctions-check.json) |
 | `GET /v1/regulateurs/fr/alertes` | $0.01 | [`regulateurs-fr-alertes.json`](regulateurs-fr-alertes.json) |
 | `GET /v1/entreprise/:siren/risques-industriels` | $0.01 | [`entreprise-siren-risques-industriels.json`](entreprise-siren-risques-industriels.json) |
@@ -76,7 +76,7 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/eu/entreprise/LT/:kodas/insolvabilite` | $0.02 | [`eu-entreprise-LT-kodas-insolvabilite.json`](eu-entreprise-LT-kodas-insolvabilite.json), real purchase 2026-09-23 |
 | `GET /v1/eu/entreprise/FI/:id/evenements` | $0.02 | [`eu-entreprise-FI-id-evenements.json`](eu-entreprise-FI-id-evenements.json), real purchase 2026-09-18 |
 | `GET /v1/eu/entreprise/SE/:orgnr/evenements` | $0.02 | [`eu-entreprise-SE-orgnr-evenements.json`](eu-entreprise-SE-orgnr-evenements.json) |
-| `GET /v1/eu/entreprise/SE/:orgnr/comptes` | $0.02 | [`eu-entreprise-SE-orgnr-comptes.json`](eu-entreprise-SE-orgnr-comptes.json), real purchase 2026-08-17, first since the route reopened (Swedish iXBRL stock rebuilt: 1.82M filings) |
+| `GET /v1/eu/entreprise/SE/:orgnr/comptes` | $0.03 | [`eu-entreprise-SE-orgnr-comptes.json`](eu-entreprise-SE-orgnr-comptes.json), real purchase 2026-08-17, first since the route reopened (Swedish iXBRL stock rebuilt: 1.82M filings) |
 | `GET /v1/eu/entreprise/SE/:id` | $0.01 | [`eu-entreprise-SE-id.json`](eu-entreprise-SE-id.json) |
 | `GET /v1/eu/entreprise/PL/:krs/evenements` | $0.02 | [`eu-entreprise-PL-krs-evenements.json`](eu-entreprise-PL-krs-evenements.json) |
 | `GET /v1/eu/entreprise/:pays/:id` | $0.01 | [`eu-entreprise-pays-id.json`](eu-entreprise-pays-id.json) |

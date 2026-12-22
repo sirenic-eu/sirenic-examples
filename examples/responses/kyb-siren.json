@@ -1,6 +1,6 @@
 {
   "_endpoint": "/v1/kyb/{siren}",
-  "_price": "$0.15",
+  "_price": "$0.90",
   "_request": "GET https://api.sirenic.eu/v1/kyb/552032534",
   "_sample_of": "2026-11-14",
   "_note": "Same sample as the API serves at https://api.sirenic.eu/exemples/kyb-siren.json, in its OpenAPI spec and in its x402 quote. Captured from a real response read within the API key's free quota, not charged, truncated to one item per array (never rewritten); natural persons and bearer tokens appear only as placeholders. A dated snapshot, not live data.",

@@ -1,6 +1,6 @@
 /**
  * A KYB agent in ~20 lines: give it a SIREN, it buys the consolidated KYB
- * file ($0.15) and prints a verdict — identity, legal alerts, sanctions
+ * file ($0.90) and prints a verdict: identity, legal alerts, sanctions
  * screening of the company AND each officer, completeness score.
  *
  * Usage:  TEST_WALLET_KEY=0x... npm run kyb-agent -- 552032534

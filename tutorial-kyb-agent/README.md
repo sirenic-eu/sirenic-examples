@@ -3,7 +3,7 @@
 Know-Your-Business checks normally mean juggling four or five data sources:
 the company register, a legal-announcements gazette, filed accounts, and
 several sanctions lists. [Sirenic](https://api.sirenic.eu) consolidates all
-of that into **one paid call** — `GET /v1/kyb/{siren}` at $0.15 in USDC —
+of that into **one paid call**, `GET /v1/kyb/{siren}` at $0.90 in USDC,
 and because payment happens over HTTP with [x402](https://github.com/x402-foundation/x402),
 your agent needs **no account and no API key**.
 
@@ -55,7 +55,7 @@ source list. This is a screening aid, not a compliance opinion.
   strengths, warning signs, confidence level) from the same official data
   only: a model fills a closed evaluation grid, and every figure, date and
   sentence is assembled by Sirenic.
-- `GET /v1/rapport/{siren}` ($0.50): the whole file as a shareable PDF.
+- `GET /v1/rapport/{siren}` ($2.00): the whole file as a shareable PDF.
 - `GET /v1/eu/entreprise/{pays}/{id}` ($0.01): same idea across the official
   national registers of European countries, in one schema
   ([European company data](https://api.sirenic.eu/en/use-cases/european-company-data-official-registers-one-schema)).
