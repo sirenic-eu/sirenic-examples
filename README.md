@@ -421,6 +421,11 @@ with the suggested paid call and its price), `GET /openapi.json`,
 status `GET /v1/surveillance/{token}` and stop `…/{token}/arreter` (the token
 returned at creation is the capability, no account).
 
+## Open data pages by Sirenic
+
+- [Business failures and creations by département](https://sirenic.eu/barometre): daily barometer from the BODACC and the INSEE Sirene register, free JSON at `/v1/barometre`.
+- [Industry radar](https://sirenic.eu/radar/industrie): factory and warehouse permits (paid), company by company, each month.
+
 ## In this repo
 
 - [`examples/smoke-bodacc-2026-08-11.ts`](examples/smoke-bodacc-2026-08-11.ts): buy the **BODACC criteria search** for real (3 purchases, $0.09) and check that no court-appointed administrator is ever named in the response.
