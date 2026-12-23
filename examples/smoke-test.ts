@@ -2,11 +2,11 @@
  * Pay-and-call Sirenic endpoints with REAL money on Base mainnet, in USDC,
  * EURC, or both: a self-check of the core routes from your side (one paid call per entry of CALLS below; country deep-dive sub-routes have their own dedicated smokes in this folder).
  *
- *   # Core endpoints once in USDC (data check, a few $):
+ *   # Core endpoints once in USDC (data check, about $7.60 at the prices served on 2026-12-23):
  *   TEST_WALLET_KEY=0x... npx tsx examples/smoke-test.ts
  *
- *   # Validate the EURC rail cheaply (only endpoints ≤ $0.005: search, profile,
- *   # VAT, IBAN, in EURC):
+ *   # Validate the EURC rail cheaply (only endpoints ≤ $0.005: searches,
+ *   # establishments, VAT, IBAN, association, in EURC):
  *   ASSET=eurc MAX_PRICE=0.005 TEST_WALLET_KEY=0x... npx tsx examples/smoke-test.ts
  *
  *   # Exhaustive: every endpoint in BOTH assets (≈ 2× the cost):
@@ -107,11 +107,11 @@ const RAILS: Array<[string, FetchPaye]> = account ? railsX402(account) : [["KEY"
 // Every paid endpoint, cheapest sample parameters (Danone = SIREN 552032534).
 const CALLS: Array<{ path: string; expect: string; price: string }> = [
   { path: "/v1/recherche?q=danone", expect: "resultats", price: "$0.002" },
-  { path: "/v1/entreprise/552032534", expect: "denomination", price: "$0.005" },
+  { path: "/v1/entreprise/552032534", expect: "denomination", price: "$0.01" },
   { path: "/v1/entreprise/552032534/etablissements", expect: "etablissements", price: "$0.003" },
   { path: "/v1/entreprise/552032534/alertes", expect: "total_annonces", price: "$0.01" },
   // 06/09/2026 : `interpretabilite` : les ratios d'activité d'une holding sont calculables, pas interprétables.
-  { path: "/v1/entreprise/552032534/finances", expect: "interpretabilite", price: "$0.01" },
+  { path: "/v1/entreprise/552032534/finances", expect: "interpretabilite", price: "$0.03" },
   { path: "/v1/entreprise/552032534/marches-publics", expect: "nombre_marches_dedoublonne", price: "$0.01" },
   { path: "/v1/entreprise/552032534/changements?depuis=2020-01-01", expect: "siren", price: "$0.01" },
   { path: "/v1/entreprise/552032534/pi", expect: "marques", price: "$0.03" },
@@ -141,8 +141,8 @@ const CALLS: Array<{ path: string; expect: string; price: string }> = [
   { path: "/v1/eu/facturation/dossier?pays=BE&id=0400378485&iban=BE68539007547034", expect: "verdict", price: "$0.03" },
   { path: "/v1/regulateurs/fr/alertes?siren=552032534", expect: "source", price: "$0.01" },
   { path: "/v1/eu/agrements?q=BNP%20Paribas", expect: "supervision_bce", price: "$0.01" }, // five registers since 17/09/2026: ESMA MiFID + ECB list of supervised entities + ESMA benchmark administrators + ESMA money market funds + EIOPA IORPs
-  // Facturé PAR SOCIÉTÉ : 2 SIREN = 2 × $0.105.
-  { path: "/v1/kyb/batch?sirens=552032534,542065479", expect: "nombre_demande", price: "$0.21" },
+  // Facturé PAR SOCIÉTÉ : 2 SIREN = 2 × $0.63.
+  { path: "/v1/kyb/batch?sirens=552032534,542065479", expect: "nombre_demande", price: "$1.26" },
   // 08/09/2026 : chaque classement porte un statut dans `eligibilite_classements`
   // (`autorise` / `interdit` avec ses raisons, `evaluatif` / `descriptif`) ; le classement
   // risque n'est servi qu'entre scores calculés sur les MÊMES axes, dans un lot comparable :
@@ -202,11 +202,11 @@ const CALLS: Array<{ path: string; expect: string; price: string }> = [
   // 06/09/2026 : `couverture_axes` : les axes évalués et les axes muets, avec leur motif.
   { path: "/v1/score/defaillance/552032534", expect: "couverture_axes", price: "$0.10" },
   { path: "/v1/entreprise/552032534/documents", expect: "actes", price: "$0.02" },
-  { path: "/v1/kyb/552032534", expect: "score_completude", price: "$0.15" },
+  { path: "/v1/kyb/552032534", expect: "score_completude", price: "$0.90" },
   { path: "/v1/entreprise/552032534/sante", expect: "synthese", price: "$0.15" },
   { path: "/v1/entreprise/552032534/capital", expect: "capital", price: "$0.35" },
   { path: "/v1/intelligence/552032534", expect: "synthese", price: "$1.00" },
-  { path: "/v1/rapport/552032534", expect: "(PDF)", price: "$0.50" },
+  { path: "/v1/rapport/552032534", expect: "(PDF)", price: "$2.00" },
   // 06/09/2026 : associations loi 1901 (RNA + JOAFE) : the Red Cross (W751004076 ;
   // served without a SIREN since 2026-10-21, three Sirene units declare this RNA
   // number) and a search by name ; the notices route is smoked on an association
