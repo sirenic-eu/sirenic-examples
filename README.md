@@ -281,7 +281,7 @@ Five routes cover it (no account, no API key):
 | Route | Price | What it answers |
 |---|---|---|
 | **`GET /v1/facturation/dossier?siren=&iban=`** | **$0.03** | France: identity, VAT and IBAN in a single call, plus a deterministic `pret_a_facturer` verdict |
-| `GET /v1/eu/facturation/dossier?pays=&id=&iban=` | $0.03 | Belgium & Poland: registry identity, VIES, Peppol reachability (BE), White List account check (PL) |
+| `GET /v1/eu/facturation/dossier?pays=&id=&iban=` | $0.03 | Belgium & Poland: registry identity, VIES, White List account check (PL) |
 | `GET /v1/entreprise/{siren}/facturation-prep` | $0.02 | Legal name & form, computed intra-EU VAT number, SIRET establishments, indicative obligation dates |
 | `GET /v1/iban/verifier/{iban}` | $0.005 | IBAN structure (ISO 13616, mod 97-10) + the bank identified from official registers, BIC via the GLEIF/SWIFT mapping |
 | `GET /v1/tva/verifier/{numero}` | $0.003 | An EU VAT number, checked live against VIES |
@@ -320,7 +320,7 @@ Two things this is **not**:
 | Endpoint | Price | What you get |
 |---|---|---|
 | **`GET /v1/facturation/dossier?siren=&iban=`** | **$0.03** | **Verify a French supplier before payment**: e-invoicing prep + live VIES + IBAN/bank check + a deterministic `pret_a_facturer` verdict |
-| `GET /v1/eu/facturation/dossier?pays=&id=&iban=` | $0.03 | Verify a Belgian or Polish supplier before payment: registry identity + VIES + Peppol reachability (BE) + White List account check (PL) + the same verdict |
+| `GET /v1/eu/facturation/dossier?pays=&id=&iban=` | $0.03 | Verify a Belgian or Polish supplier before payment: registry identity + VIES + White List account check (PL) + the same verdict |
 | `GET /v1/recherche?q=` | $0.002 | French company search by name **or any French identifier**: SIREN, SIRET or VAT number, spaced or labelled (`SIREN : 552 032 534`), resolved directly. Company lookup over the INSEE Sirene register |
 | `GET /v1/entreprises/requete/compter` | $0.002 | Count French companies matching free cross-criteria (pre-joined registry table, exact count) |
 | `GET /v1/entreprises/requete/lister` | $0.02 | List French companies matching free cross-criteria (sorted pages, exact total) |
