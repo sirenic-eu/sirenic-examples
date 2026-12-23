@@ -27,6 +27,10 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/bodacc/recherche` | $0.03 | [`bodacc-recherche.json`](bodacc-recherche.json) |
 | `GET /v1/entreprise/:siren/dossier` | $0.01 + blocks | [`entreprise-siren-dossier.json`](entreprise-siren-dossier.json) |
 | `GET /v1/entreprise/:siren` | $0.01 | [`entreprise-siren.json`](entreprise-siren.json) |
+| `GET /v1/entreprise/:siren/briefing` | $0.05 | [`entreprise-siren-briefing.json`](entreprise-siren-briefing.json) |
+| `GET /v1/entreprise/:siren/nouveautes` | $0.05 | [`entreprise-siren-nouveautes.json`](entreprise-siren-nouveautes.json) |
+| `GET /v1/entreprise/:siren/trajectoire` | $0.02 | [`entreprise-siren-trajectoire.json`](entreprise-siren-trajectoire.json) |
+| `GET /v1/entreprise/:siren/encours` | $0.12 | [`entreprise-siren-encours.json`](entreprise-siren-encours.json) |
 | `GET /v1/entreprise/:siren/etablissements` | $0.003 | [`entreprise-siren-etablissements.json`](entreprise-siren-etablissements.json) |
 | `GET /v1/entreprise/:siren/alertes` | $0.01 | [`entreprise-siren-alertes.json`](entreprise-siren-alertes.json) |
 | `GET /v1/entreprise/:siren/capital` | $0.35 | [`entreprise-siren-capital.json`](entreprise-siren-capital.json) |
@@ -36,7 +40,7 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/entreprise/:siren/marches-publics-ue` | $0.02 | [`entreprise-siren-marches-publics-ue.json`](entreprise-siren-marches-publics-ue.json) |
 | `GET /v1/entreprise/:siren/marches-publics` | $0.01 | [`entreprise-siren-marches-publics.json`](entreprise-siren-marches-publics.json) |
 | `GET /v1/entreprise/:siren/sante` | $0.15 | [`entreprise-siren-sante.json`](entreprise-siren-sante.json) |
-| `GET /v1/kyb/batch` | $0.63 | [`kyb-batch.json`](kyb-batch.json) |
+| `GET /v1/kyb/batch` | $0.63 per company (`sirens`, 2 to 100) | [`kyb-batch.json`](kyb-batch.json) |
 | `GET /v1/comparer` | $0.12 | [`comparer.json`](comparer.json) |
 | `GET /v1/kyb/:siren` | $0.90 | [`kyb-siren.json`](kyb-siren.json) |
 | `GET /v1/sanctions/check` | $0.02 | [`sanctions-check.json`](sanctions-check.json) |
@@ -49,12 +53,18 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/surveillance/:jeton/renouveler` | $0.05–$0.50 per target (`duree=30\|90\|365`) | [`surveillance-jeton-renouveler.json`](surveillance-jeton-renouveler.json) |
 | `GET /v1/dirigeant/recherche` | $0.02 | [`dirigeant-recherche.json`](dirigeant-recherche.json) |
 | `GET /v1/prospection` | $0.02 | [`prospection.json`](prospection.json) |
+| `GET /v1/prospection/sosies` | $0.02 | [`prospection-sosies.json`](prospection-sosies.json) |
+| `GET /v1/entreprises/requete/compter` | $0.002 | [`entreprises-requete-compter.json`](entreprises-requete-compter.json) |
+| `GET /v1/entreprises/requete/lister` | $0.02 | [`entreprises-requete-lister.json`](entreprises-requete-lister.json) |
+| `GET /v1/identite/lot` | $0.03 per line (`lignes`, 2 to 300) | [`identite-lot.json`](identite-lot.json) |
 | `GET /v1/intelligence/:siren` | $1.00 | [`intelligence-siren.json`](intelligence-siren.json) |
 | `GET /v1/eu/recherche` | $0.003 | [`eu-recherche.json`](eu-recherche.json) |
 | `GET /v1/eu/entreprise/BE/:id` | $0.01 | [`eu-entreprise-BE-id.json`](eu-entreprise-BE-id.json) |
 | `GET /v1/eu/entreprise/CH/:id` | $0.01 | [`eu-entreprise-CH-id.json`](eu-entreprise-CH-id.json) |
 | `GET /v1/eu/entreprise/NO/:id` | $0.01 | [`eu-entreprise-NO-id.json`](eu-entreprise-NO-id.json) |
 | `GET /v1/eu/entreprise/CZ/:id` | $0.01 | [`eu-entreprise-CZ-id.json`](eu-entreprise-CZ-id.json) |
+| `GET /v1/eu/entreprise/CZ/:ico/dirigeants` | $0.01 | [`eu-entreprise-CZ-ico-dirigeants.json`](eu-entreprise-CZ-ico-dirigeants.json) |
+| `GET /v1/eu/entreprise/CZ/:ico/associes` | $0.02 | [`eu-entreprise-CZ-ico-associes.json`](eu-entreprise-CZ-ico-associes.json) |
 | `GET /v1/eu/entreprise/SK/:id` | $0.01 | [`eu-entreprise-SK-id.json`](eu-entreprise-SK-id.json) |
 | `GET /v1/eu/entreprise/FI/:id` | $0.01 | [`eu-entreprise-FI-id.json`](eu-entreprise-FI-id.json) |
 | `GET /v1/eu/entreprise/PL/:id` | $0.01 | [`eu-entreprise-PL-id.json`](eu-entreprise-PL-id.json) |
@@ -79,6 +89,8 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/eu/entreprise/SE/:orgnr/comptes` | $0.03 | [`eu-entreprise-SE-orgnr-comptes.json`](eu-entreprise-SE-orgnr-comptes.json), real purchase 2026-08-17, first since the route reopened (Swedish iXBRL stock rebuilt: 1.82M filings) |
 | `GET /v1/eu/entreprise/SE/:id` | $0.01 | [`eu-entreprise-SE-id.json`](eu-entreprise-SE-id.json) |
 | `GET /v1/eu/entreprise/PL/:krs/evenements` | $0.02 | [`eu-entreprise-PL-krs-evenements.json`](eu-entreprise-PL-krs-evenements.json) |
+| `GET /v1/eu/entreprise/PL/:krs/insolvabilite` | $0.02 | [`eu-entreprise-PL-krs-insolvabilite.json`](eu-entreprise-PL-krs-insolvabilite.json) |
+| `GET /v1/eu/entreprise/PL/:krs/comptes` | $0.01 | [`eu-entreprise-PL-krs-comptes.json`](eu-entreprise-PL-krs-comptes.json) |
 | `GET /v1/eu/entreprise/:pays/:id` | $0.01 | [`eu-entreprise-pays-id.json`](eu-entreprise-pays-id.json) |
 | `GET /v1/eu/facturation/dossier` | $0.03 | [`eu-facturation-dossier.json`](eu-facturation-dossier.json) |
 | `GET /v1/eu/entreprise/:pays/:id/transactions-dirigeants` | $0.02 | [`eu-entreprise-pays-id-transactions-dirigeants.json`](eu-entreprise-pays-id-transactions-dirigeants.json), BE sample; DE (BaFin, LEI/ISIN) covered since 2026-08-15 |
@@ -98,6 +110,7 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/facturation/dossier` | $0.03 | [`facturation-dossier.json`](facturation-dossier.json) |
 | `GET /v1/entreprise/:siren/facturation-prep` | $0.02 | [`entreprise-siren-facturation-prep.json`](entreprise-siren-facturation-prep.json) |
 | `GET /v1/score/defaillance/:siren` | $0.10 | [`score-defaillance-siren.json`](score-defaillance-siren.json) (real purchase 2026-09-25: scale `defaillance-v1.9`, with the dated French backtest of the scale in `echelle.backtest`, observed rates and never a probability) |
+| `GET /v1/score/defaillance/lot` | $0.07 per company (`sirens`, 2 to 100) | [`score-defaillance-lot.json`](score-defaillance-lot.json) |
 | `GET /v1/secteur/:code_naf/benchmarks` | $0.05 | [`secteur-code_naf-benchmarks.json`](secteur-code_naf-benchmarks.json) |
 | `GET /v1/iban/verifier/:iban` | $0.005 | [`iban-verifier-iban.json`](iban-verifier-iban.json) |
 | `GET /v1/tva/verifier/:numero` | $0.003 | [`tva-verifier-numero.json`](tva-verifier-numero.json) |
