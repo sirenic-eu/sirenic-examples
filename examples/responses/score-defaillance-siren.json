@@ -28,7 +28,7 @@
     ],
     "exercice_reference": "2024-12-31",
     "confiance": "moyenne",
-    "version_modele": "defaillance-v1.10",
+    "version_modele": "defaillance-v1.12",
     "avertissement_perimetre": "Comptes SOCIAUX seuls : la santé du GROUPE n'est pas mesurée ; sur une tête de groupe, dette et liquidité peuvent être structurelles. Confiance plafonnée à « moyenne ». / Standalone STATUTORY accounts: GROUP health is not measured; on a group parent, debt and liquidity may be structural. Confidence capped at medium.",
     "qualite_exercice_reference": {
       "fiabilite": "exploitable",

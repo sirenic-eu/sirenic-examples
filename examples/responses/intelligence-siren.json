@@ -7,10 +7,9 @@
   "response": {
     "siren": "552032534",
     "type_rapport": "intelligence",
-    "version_rapport": "1.20",
+    "version_rapport": "1.25",
     "identite": {
       "denomination": "DANONE",
-      "categorie_entreprise": "GE",
       "activite_principale": "70.10Z",
       "activite_principale_nomenclature": "NAFRev2",
       "activite_principale_naf25": "70.10Y",
@@ -30,8 +29,7 @@
     "signaux": [
       {
         "signal": "propriete_industrielle_presente",
-        "source": "bases PI INPI",
-        "detail": "103 titre(s)"
+        "source": "bases PI INPI"
       }
     ],
     "synthese": {
@@ -47,7 +45,8 @@
         "tresorerie_non_publiee",
         "comptes_consolides_non_notes",
         "rapprochements_faibles_sanctions",
-        "tva_non_verifiable"
+        "tva_non_verifiable",
+        "blocs_indisponibles"
       ],
       "portee": "tete_de_groupe_comptes_sociaux",
       "confiance_financiere": "moyenne",
@@ -62,14 +61,18 @@
         "sanctions": "rapprochements_partiels_seulement",
         "amf": "aucune_alerte",
         "marches_publics": "aucun_detecte_dans_le_perimetre_observable",
-        "contentieux": "aucune_decision_rattachee"
-      },
-      "points_forts": [
-        "anciennete_etablie"
-      ],
-      "points_vigilance": []
+        "contentieux": "aucune_decision_rattachee",
+        "emploi": "absence_non_demontree",
+        "risques_industriels": "aucune_installation_dans_le_perimetre_observable",
+        "tva": "indisponible"
+      }
     },
-    "score_completude": 100,
-    "blocs_manquants": []
+    "score_completude": 96,
+    "blocs_manquants": [
+      {
+        "bloc": "tva_vies",
+        "raison": "vérification VIES momentanément indisponible"
+      }
+    ]
   }
 }

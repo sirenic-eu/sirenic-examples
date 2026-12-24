@@ -73,7 +73,7 @@
           "liquidation_judiciaire": false,
           "cloture_insuffisance_actif": false
         },
-        "version_modele": "defaillance-v1.10"
+        "version_modele": "defaillance-v1.12"
       },
       {
         "trouve": true,

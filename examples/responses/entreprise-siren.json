@@ -42,7 +42,7 @@
         "note": 86
       }
     ],
-    "source": "INSEE Sirene (Etalab 2.0) / INPI RNE (conditions propres à la source) via l'API recherche-entreprises ; index Egapro (ministère du Travail) et annuaire RGE (ADEME), Etalab 2.0",
+    "source": "INSEE Sirene (stock mensuel du 2026-07-01) ; TVA et conventions collectives via l'API recherche-entreprises ; sous licence Etalab 2.0 ; dirigeants : INPI RNE (conditions propres à la source) via l'API recherche-entreprises ; index Egapro (ministère du Travail) et annuaire RGE (ADEME), Etalab 2.0",
     "data_freshness": "stock Sirene mensuel (2026-07-01), dirigeants temps réel"
   }
 }

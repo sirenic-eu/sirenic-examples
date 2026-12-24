@@ -26,8 +26,8 @@
         "tranche_effectif_salarie": "NN"
       }
     ],
-    "source": "INSEE Sirene (Etalab 2.0) / INPI RNE (conditions propres à la source) via l'API recherche-entreprises",
+    "source": "INSEE Sirene (stock mensuel du 2026-07-01), sous licence Etalab 2.0",
     "disclaimer": "Données issues de l'open data, fournies en l'état sans garantie. / Open data, provided as is without warranty.",
-    "data_freshness": "stock Sirene mensuel (2026-07-01), dirigeants temps réel"
+    "data_freshness": "stock Sirene mensuel (2026-07-01)"
   }
 }

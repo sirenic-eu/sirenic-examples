@@ -85,6 +85,7 @@ Two endpoints return a **PDF** and therefore have no JSON sample:
 | `GET /v1/eu/entreprise/LT/:kodas/comptes` | $0.02 | [`eu-entreprise-LT-kodas-comptes.json`](eu-entreprise-LT-kodas-comptes.json), real purchase 2026-09-23 |
 | `GET /v1/eu/entreprise/LT/:kodas/insolvabilite` | $0.02 | [`eu-entreprise-LT-kodas-insolvabilite.json`](eu-entreprise-LT-kodas-insolvabilite.json), real purchase 2026-09-23 |
 | `GET /v1/eu/entreprise/FI/:id/evenements` | $0.02 | [`eu-entreprise-FI-id-evenements.json`](eu-entreprise-FI-id-evenements.json), real purchase 2026-09-18 |
+| `GET /v1/eu/entreprise/FI/:id/marches-publics` | $0.02 | [`eu-entreprise-FI-id-marches-publics.json`](eu-entreprise-FI-id-marches-publics.json), real purchase 2026-12-24 |
 | `GET /v1/eu/entreprise/SE/:orgnr/evenements` | $0.02 | [`eu-entreprise-SE-orgnr-evenements.json`](eu-entreprise-SE-orgnr-evenements.json) |
 | `GET /v1/eu/entreprise/SE/:orgnr/comptes` | $0.03 | [`eu-entreprise-SE-orgnr-comptes.json`](eu-entreprise-SE-orgnr-comptes.json), real purchase 2026-08-17, first since the route reopened (Swedish iXBRL stock rebuilt: 1.82M filings) |
 | `GET /v1/eu/entreprise/SE/:id` | $0.01 | [`eu-entreprise-SE-id.json`](eu-entreprise-SE-id.json) |

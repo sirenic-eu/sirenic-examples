@@ -63,7 +63,7 @@
         "classe": "sain",
         "risque_12m": "faible",
         "confiance": "moyenne",
-        "version_modele": "defaillance-v1.10"
+        "version_modele": "defaillance-v1.12"
       }
     },
     "blocs_absents": [],

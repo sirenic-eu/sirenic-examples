@@ -3,7 +3,7 @@
   "_price": "$0.03",
   "_request": "GET https://api.sirenic.eu/v1/identite/lot?lignes=552032534%3BHERMES+INTERNATIONAL%7C75008",
   "_sample_of": "2026-10-08",
-  "_note": "Same sample as the API serves at https://api.sirenic.eu/exemples/identite-lot.json, in its OpenAPI spec and in its x402 quote. Captured from a real response or from the source's own records, truncated by removing fields, every line of the call served (never rewritten); natural persons and bearer tokens appear only as placeholders. A dated snapshot, not live data.",
+  "_note": "Same sample as the API serves at https://api.sirenic.eu/exemples/identite-lot.json, in its OpenAPI spec and in its x402 quote. Reconstructed example, not a paid response: composed by hand or read from the code, truncated by removing fields, every line of the call served (never rewritten); natural persons and bearer tokens appear only as placeholders. A dated snapshot, not live data.",
   "response": {
     "nombre_lignes": 2,
     "comptes": {
@@ -52,19 +52,22 @@
             "siren": "352476329",
             "denomination": "HERMES INTERNATIONAL",
             "etat": "cesse",
-            "score_confiance": 1
+            "score_confiance": 1,
+            "correspondance_nom": "exacte"
           },
           {
             "siren": "572076396",
             "denomination": "HERMES INTERNATIONAL",
             "etat": "actif",
-            "score_confiance": 1
+            "score_confiance": 1,
+            "correspondance_nom": "exacte"
           },
           {
             "siren": "377788997",
             "denomination": "HERMES CONSULTANTS INTERNATIONAL ASSOCIE",
             "etat": "cesse",
-            "score_confiance": 0.98
+            "score_confiance": 0.98,
+            "correspondance_nom": "mots_entiers"
           }
         ],
         "candidats_non_servis": {},
@@ -172,7 +175,7 @@
             },
             {
               "bloc": "tranche_effectif",
-              "motif": "aucun_historique_conserve",
+              "motif": "photo_sans_historique",
               "route": "/v1/entreprise/{siren}"
             }
           ]
@@ -256,13 +259,15 @@
                 "siren": "000000026",
                 "denomination": "ATELIER FICTIF",
                 "etat": "actif",
-                "score_confiance": 1
+                "score_confiance": 1,
+                "correspondance_nom": "exacte"
               },
               {
                 "siren": "000000034",
                 "denomination": "ATELIER FICTIF ET ASSOCIES",
                 "etat": "actif",
-                "score_confiance": 0.99
+                "score_confiance": 0.99,
+                "correspondance_nom": "mots_entiers"
               }
             ],
             "candidats_non_servis": {},

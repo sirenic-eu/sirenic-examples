@@ -71,7 +71,7 @@
       },
       {
         "bloc": "tranche_effectif",
-        "motif": "aucun_historique_conserve",
+        "motif": "photo_sans_historique",
         "route": "/v1/entreprise/{siren}"
       }
     ]
