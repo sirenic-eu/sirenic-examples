@@ -64,12 +64,14 @@ export function documentDesCles({ racine, keys }) {
     scope: keys === null ? SCOPE_SANS_KEYS : SCOPE,
   };
   if (keys !== null) {
-    document.keys = keys.map(({ kid, public_key, valid_from, valid_until }) => ({
+    // `fin` : end_reason et compromised_since, absents quand ils ne servent pas, écrits après les cinq autres champs.
+    document.keys = keys.map(({ kid, public_key, valid_from, valid_until, fin = {} }) => ({
       kid,
       alg: "Ed25519",
       public_key,
       valid_from,
       valid_until,
+      ...fin,
     }));
     document.keys_policy = KEYS_POLICY;
   }

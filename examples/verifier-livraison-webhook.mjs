@@ -46,6 +46,8 @@ const FORME_HORODATAGE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
  * de la racine : c'est la clé du jour, elle ne vérifie pas une livraison signée
  * avant un changement de clé. Un document sans `keys` (archivé avant le
  * 02/10/2026) : sa racine, si et seulement si son kid est celui de la livraison.
+ * La fin de la clé : une entrée `never_used` (`end_reason`) ne vérifie rien, une
+ * entrée compromise ne vérifie plus rien à partir du jour de `compromised_since`.
  * Rend `{ kid, ok, motif }`. Exportée pour le test ; aucun appel réseau.
  */
 export function verifierLivraison(req, documentCles) {
@@ -70,6 +72,12 @@ export function verifierLivraison(req, documentCles) {
     const fin = entree.valid_until ?? "aujourd'hui";
     if (jour < entree.valid_from || (entree.valid_until !== null && jour > entree.valid_until)) {
       return { kid, ok: false, motif: `hors de la fenêtre de sa clé (${entree.valid_from} au ${fin})` };
+    }
+    if (entree.end_reason === "never_used") {
+      return { kid, ok: false, motif: "clé publiée never_used : elle n'a jamais rien signé, quel que soit le jour" };
+    }
+    if (entree.compromised_since !== undefined && jour >= entree.compromised_since) {
+      return { kid, ok: false, motif: `clé compromise depuis le ${entree.compromised_since} : une signature du ${jour} ne prouve rien` };
     }
     clePublique = entree.public_key;
     motif = `clé de son kid, en usage du ${entree.valid_from} au ${fin}`;

@@ -49,12 +49,27 @@ const ANCIENNE = nouvelleCle();
 const NEUVE = nouvelleCle();
 const INCONNUE = nouvelleCle();
 
-const entree = (cle, valid_from, valid_until) => ({ kid: cle.kid, public_key: cle.public_key, valid_from, valid_until });
+const entree = (cle, valid_from, valid_until, fin = {}) => ({ kid: cle.kid, public_key: cle.public_key, valid_from, valid_until, fin });
 
 /** Après la rotation : l'ancienne clé a signé du 20/07 au 03/10, la neuve depuis le 03/10 et sert la racine. */
 const APRES_ROTATION = documentDesCles({
   racine: NEUVE,
   keys: [entree(ANCIENNE, "2026-07-20", "2026-10-03"), entree(NEUVE, "2026-10-03", null)],
+});
+/** Fins de clé (ticket 60) : l'ancienne compromise depuis le 01/10 et close, l'avortée jamais utilisée, la neuve ouverte. */
+const AVORTEE = nouvelleCle();
+const APRES_COMPROMISSION = documentDesCles({
+  racine: NEUVE,
+  keys: [
+    entree(ANCIENNE, "2026-07-20", "2026-10-03", { end_reason: "compromised", compromised_since: "2026-10-01" }),
+    entree(AVORTEE, "2026-10-02", "2026-10-02", { end_reason: "never_used" }),
+    entree(NEUVE, "2026-10-03", null),
+  ],
+});
+/** L'annonce, avant le changement de clé : l'entrée reste ouverte et sert encore la racine. */
+const COMPROMISE_OUVERTE = documentDesCles({
+  racine: ANCIENNE,
+  keys: [entree(ANCIENNE, "2026-07-20", null, { compromised_since: "2026-10-01" })],
 });
 /** Le document d'aujourd'hui : une seule clé, ouverte, en racine. */
 const UNE_CLE = documentDesCles({ racine: ANCIENNE, keys: [entree(ANCIENNE, "2026-07-20", null)] });
@@ -89,6 +104,7 @@ const CORPS_LIVRAISON = Buffer.from(
 
 // --- Les vecteurs, joués sur chaque copie ----------------------------------
 // attendu : valide | racine (valide par la racine d'un document sans keys) | fenetre | kid | kid-racine | signature | horodatage
+//           | jamais-utilisee | compromise
 const CAS = [
   { nom: "rotation : réponse signée par l'ancienne clé, dans sa fenêtre", document: APRES_ROTATION, cle: ANCIENNE, horodatage: "2026-09-05T22:02:34.793Z", attendu: "valide" },
   { nom: "rotation : premier jour de l'ancienne clé (valid_from, borne incluse)", document: APRES_ROTATION, cle: ANCIENNE, horodatage: "2026-07-20T00:00:00.000Z", attendu: "valide" },
@@ -103,6 +119,11 @@ const CAS = [
   { nom: "document du jour à une seule clé", document: UNE_CLE, cle: ANCIENNE, horodatage: "2026-10-19T08:49:24.561Z", attendu: "valide" },
   { nom: "document sans keys, kid de la racine (archive d'avant le 02/10)", document: SANS_KEYS, cle: ANCIENNE, horodatage: "2026-09-05T22:02:34.793Z", attendu: "racine" },
   { nom: "document sans keys, autre kid que la racine", document: SANS_KEYS, cle: NEUVE, horodatage: "2026-09-05T22:02:34.793Z", attendu: "kid-racine" },
+  { nom: "clé never_used, au seul jour de son entrée", document: APRES_COMPROMISSION, cle: AVORTEE, horodatage: "2026-10-02T12:00:00.000Z", attendu: "jamais-utilisee" },
+  { nom: "clé compromise : la veille de compromised_since à 23:59 UTC (déjà ce jour en UTC+14)", document: APRES_COMPROMISSION, cle: ANCIENNE, horodatage: "2026-09-30T23:59:59.999Z", attendu: "valide" },
+  { nom: "clé compromise : le jour de compromised_since à 00:00 UTC, dans sa fenêtre", document: APRES_COMPROMISSION, cle: ANCIENNE, horodatage: "2026-10-01T00:00:00.000Z", attendu: "compromise" },
+  { nom: "clé compromise encore ouverte, qui sert la racine", document: COMPROMISE_OUVERTE, cle: ANCIENNE, horodatage: "2026-10-19T10:00:00.000Z", attendu: "compromise" },
+  { nom: "la clé neuve d'un document qui porte des fins", document: APRES_COMPROMISSION, cle: NEUVE, horodatage: "2026-10-19T10:00:00.000Z", attendu: "valide" },
   { nom: "keys présent mais vide : jamais la racine", document: KEYS_VIDE, cle: NEUVE, horodatage: "2026-10-19T10:00:00.000Z", attendu: "kid" },
 ];
 
@@ -123,6 +144,8 @@ const MOTIFS_TS = {
   "kid-racine": /not the root key/,
   signature: /INVALID signature/,
   horodatage: /malformed timestamp/,
+  "jamais-utilisee": /never_used/,
+  compromise: /is compromised since 2026-10-01/,
 };
 // Motifs du script webhook, en français.
 const MOTIFS_WEBHOOK = {
@@ -131,6 +154,8 @@ const MOTIFS_WEBHOOK = {
   "kid-racine": /racine/,
   signature: /signature invalide/,
   horodatage: /mal formé/,
+  "jamais-utilisee": /never_used/,
+  compromise: /compromise depuis le 2026-10-01/,
 };
 
 /** Lance un exemple .ts contre le faux serveur, sans autre environnement que le nécessaire. */

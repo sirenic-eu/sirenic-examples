@@ -52,6 +52,8 @@ type KeyEntry = {
   public_key: string; // Ed25519, SPKI DER, base64
   valid_from: string; // UTC day, inclusive
   valid_until: string | null; // UTC day, inclusive; null while the key may still sign
+  end_reason?: "rotated" | "compromised" | "never_used"; // why the entry is closed; absent while it is open
+  compromised_since?: string; // first UTC day to refuse, on an open or a closed entry; absent for a sound key
 };
 type KeysDocument = { kid: string; public_key: string; keys?: KeyEntry[] };
 /** `entry` is null when a document without `keys` (archived before 2026-10-02) was used through its root key. */
@@ -66,6 +68,8 @@ type Verdict = { valid: true; entry: KeyEntry | null } | { valid: false; reason:
  * and the UTC day of its timestamp must fall within that entry's days. Never
  * the root `public_key`: it is the key of the day the document was fetched,
  * and it does not verify a response signed before Sirenic changed its key.
+ * A `never_used` entry verifies nothing, a compromised one nothing dated from
+ * its `compromised_since` day on.
  */
 function verifySignature(body: Buffer, sig: Signature, keysDocument: KeysDocument): Verdict {
   // The UTC day is read on the signed string itself, in the exact form Sirenic
@@ -84,6 +88,12 @@ function verifySignature(body: Buffer, sig: Signature, keysDocument: KeysDocumen
         valid: false,
         reason: `timestamp ${sig.timestamp} is outside the validity window of key ${sig.kid} (${found.valid_from} to ${found.valid_until ?? "today"})`,
       };
+    }
+    if (found.end_reason === "never_used") {
+      return { valid: false, reason: `key ${sig.kid} is published as never_used: it never signed anything, whatever the date` };
+    }
+    if (found.compromised_since !== undefined && day >= found.compromised_since) {
+      return { valid: false, reason: `key ${sig.kid} is compromised since ${found.compromised_since}: a signature dated ${day} proves nothing` };
     }
     entry = found;
     publicKeyBase64 = found.public_key;
@@ -261,7 +271,9 @@ signé** : elle est donc couverte par la même signature que la donnée.
 Depuis ce dossier, avec Node seul (aucune dépendance, aucun réseau). La recette
 prend dans \`keys\` l'entrée dont le \`kid\` est celui de \`signature.txt\`,
 contrôle que le jour UTC de l'horodatage tombe dans sa fenêtre (\`valid_from\`
-et \`valid_until\`, bornes incluses), puis vérifie la signature avec sa clé :
+et \`valid_until\`, bornes incluses), refuse une clé jamais utilisée
+(\`end_reason\` \`never_used\`) ou compromise à cette date
+(\`compromised_since\`), puis vérifie la signature avec sa clé :
 
 \`\`\`bash
 node -e '
@@ -277,6 +289,8 @@ if (Array.isArray(doc.keys)) {
   const e=doc.keys.find((k)=>k.kid===s.kid);
   if (!e) refus("kid "+s.kid+" absent de keys");
   if (jour<e.valid_from || (e.valid_until!==null && jour>e.valid_until)) refus("jour "+jour+" hors de la fenêtre de la clé "+s.kid);
+  if (e.end_reason==="never_used") refus("clé "+s.kid+" jamais utilisée (never_used)");
+  if (e.compromised_since!==undefined && jour>=e.compromised_since) refus("clé "+s.kid+" compromise depuis le "+e.compromised_since);
   cle=e.public_key;
 } else {
   if (doc.kid!==s.kid) refus("document sans keys, dont la racine porte un autre kid");
@@ -291,8 +305,8 @@ process.exit(ok ? 0 : 1);
 \`\`\`
 
 Ou avec OpenSSL seul, sans Node. La clé est prise par son \`kid\` dans le
-document archivé ; la fenêtre de jours, elle, ne se contrôle que par la recette
-Node ci-dessus :
+document archivé ; la fenêtre de jours et la fin de la clé, elles, ne se
+contrôlent que par la recette Node ci-dessus :
 
 \`\`\`bash
 kid=$(grep '^kid=' signature.txt | cut -d= -f2-)
@@ -310,7 +324,8 @@ d'origine font foi. Toute modification d'un seul octet de \`reponse.json\` fait
 \`kid\` dit laquelle a signé, et les deux recettes prennent sa clé dans ce
 document, jamais la clé de sa racine (celle du jour où il a été lu). Une copie
 plus récente de \`/.well-known/sirenic-signing-key\` garde toujours cette entrée :
-elle revérifie ce dossier de la même façon.
+elle revérifie ce dossier de la même façon, et dit en plus si la clé a été
+compromise depuis : reprendre la copie du jour avant de conclure.
 
 ## Portée
 
@@ -324,6 +339,8 @@ et ne confirme pas l'enregistrement du destinataire sur le PPF ou une PDP.
 signed message is \`sirenic-v1:{kid}:{timestamp}:{base64(sha256(reponse.json))}\`;
 the key is the entry of \`keys\` whose kid is the one in \`signature.txt\`, and
 the UTC day of the timestamp must fall within its \`valid_from\` and
-\`valid_until\`. The recipe is published at \`/.well-known/sirenic-signing-key\`.*
+\`valid_until\`. A \`never_used\` key verifies nothing, a compromised one
+nothing dated from its \`compromised_since\` day on: read the current key
+document before you conclude. The recipe is published at \`/.well-known/sirenic-signing-key\`.*
 `;
 }

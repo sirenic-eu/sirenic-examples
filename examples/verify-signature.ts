@@ -15,6 +15,13 @@
  * its key still verifies, months or years later, with the entry of its kid.
  * Never verify with the root `public_key`: it is the key signing TODAY.
  *
+ * An entry can also say the key must not be trusted: `end_reason` "never_used"
+ * (published, then dropped without ever signing: refuse everything), or
+ * `compromised_since` (refuse every signature dated that UTC day or later).
+ * A signature of a compromised key dated BEFORE that day is proof only if you
+ * already held the document then, or if its public receipt confirms it: whoever
+ * holds a stolen key chooses the date it signs.
+ *
  * THE FULL AUDIT LOOP: verify the signature, THEN read the provenance. Paid
  * KYB, batch KYB, sanctions and intelligence responses carry a `provenance`
  * array (one entry per block served, each naming the official register it
@@ -73,6 +80,8 @@ type KeyEntry = {
   public_key: string; // Ed25519, SPKI DER, base64
   valid_from: string; // UTC day, inclusive
   valid_until: string | null; // UTC day, inclusive; null while the key may still sign
+  end_reason?: "rotated" | "compromised" | "never_used"; // why the entry is closed; absent while it is open
+  compromised_since?: string; // first UTC day to refuse, on an open or a closed entry; absent for a sound key
 };
 type KeysDocument = { kid: string; public_key: string; keys?: KeyEntry[] };
 const wk = (await (await fetch(`${BASE}/.well-known/sirenic-signing-key`)).json()) as KeysDocument;
@@ -92,6 +101,12 @@ if (Array.isArray(wk.keys)) {
   const until = entry.valid_until ?? "today";
   if (day < entry.valid_from || (entry.valid_until !== null && day > entry.valid_until)) {
     refuse(`timestamp ${timestamp} is outside the validity window of key ${kid} (${entry.valid_from} to ${until})`);
+  }
+  if (entry.end_reason === "never_used") {
+    refuse(`key ${kid} is published as never_used: it never signed anything, whatever the date`);
+  }
+  if (entry.compromised_since !== undefined && day >= entry.compromised_since) {
+    refuse(`key ${kid} is compromised since ${entry.compromised_since}: a signature dated ${day} proves nothing`);
   }
   publicKeyBase64 = entry.public_key;
   keyUsed = `key ${kid}, in use from ${entry.valid_from} to ${until}`;
